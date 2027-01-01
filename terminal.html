@@ -28,8 +28,8 @@
     --ph-speed: 1;
     /* web scale of the reference zones */
     --u: clamp(16px, 0.55vw + 13px, 21px);
-    --header-h: calc(var(--u) * 2.3);
-    --sub-h: calc(var(--u) * 1.9);
+    --header-h: min(calc(var(--u) * 2.3), 38px);
+    --sub-h: min(calc(var(--u) * 1.9), 36px);
     --footer-h: calc(var(--u) * 1.9);
     --gap-bottom: calc(var(--u) * 0.35);
     --tab-margin: clamp(12px, 4vw, 48px);
@@ -69,7 +69,7 @@
   .tabs::before { left: 0; } .tabs::after { right: 0; }
   .tab, .subtab {
     position: relative; display: block;
-    font: 700 calc(var(--u) * 0.98)/1.2 var(--font-condensed);
+    font: 700 min(calc(var(--u) * 0.98), 15px)/1.2 var(--font-condensed);
     color: var(--t1); text-decoration: none; text-transform: uppercase; white-space: nowrap; cursor: pointer;
     padding-bottom: calc(var(--u) * 0.18);
   }
@@ -177,7 +177,7 @@
   .term { font: 400 calc(var(--u) * 0.98)/1.5 var(--font-mono); text-transform: uppercase; white-space: pre-wrap; margin: 0; }
   .cursor-block { display: inline-block; width: 0.6em; height: 1em; background: var(--t1); vertical-align: -0.12em; animation: cur calc(300ms / var(--ph-speed)) steps(1, end) infinite; }
   @keyframes cur { 50% { opacity: 0; } }
-  .gel { display: none; margin-top: calc(var(--u) * 0.8); font: 400 calc(var(--u) * 0.98)/1.6 var(--font-mono); text-transform: uppercase; background: var(--t1); color: var(--t4); text-shadow: none; border: 0; padding: 2px 10px; cursor: pointer; }
+  .gel { display: none; margin-top: calc(var(--u) * 0.8); font: 400 min(calc(var(--u) * 0.98), 15px)/1.6 var(--font-mono); text-transform: uppercase; background: var(--t1); color: var(--t4); text-shadow: none; border: 0; padding: 2px 10px; cursor: pointer; }
   .gel.is-ready { display: inline-block; }
 
   /* ---------- Effects layers ---------- */
@@ -426,7 +426,7 @@
         <div class="wrap">
           <h2 class="sr" id="verdict-h">Verdict</h2>
           <pre class="term" id="term" aria-live="polite"></pre>
-          <button class="gel" id="gel" type="button">❯ Switch display to gel coat</button>
+          <button class="gel" id="gel" type="button">❯ Switch Display To Gel Coat</button>
         </div>
       </section>
 
@@ -751,7 +751,7 @@
     term.textContent = VERDICT + '\n\n' + (S.theme === 'flake'
       ? '❯ DISPLAY: BASS BOAT GEL COAT.\nLOOK AT THE GLINTS. YOU’VE BEEN READING THIS ON A BOAT THE WHOLE TIME.'
       : '❯ DISPLAY: STANDARD PHOSPHOR.');
-    this.textContent = S.theme === 'flake' ? '❯ Switch display back to green' : '❯ Switch display to gel coat';
+    this.textContent = S.theme === 'flake' ? '❯ Switch Display Back To Green' : '❯ Switch Display To Gel Coat';
   });
 
   /* ---------- gel coat glints: an effect layer tinted with t1 ---------- */
