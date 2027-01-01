@@ -325,6 +325,13 @@
   .casenotes ol { margin: 0; padding-left: 22px; }
   .casenotes li { margin-bottom: 6px; }
   .casenotes a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .casenotes details { margin-top: 18px; border-top: 1px dashed rgba(34,19,31,.35); }
+  .casenotes summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 10px; list-style: none; }
+  .casenotes summary::-webkit-details-marker { display: none; }
+  .casenotes summary::before { content: ""; flex: none; width: 0; height: 0; border-left: 9px solid var(--marker); border-top: 6px solid transparent; border-bottom: 6px solid transparent; transition: transform .15s; }
+  .casenotes details[open] summary::before { transform: rotate(90deg); }
+  .casenotes summary h3 { margin: 0; }
+  .casenotes details ol { margin: 4px 0 6px; }
   .back { display: inline-block; margin-top: 28px; font-family: var(--hand); font-size: 24px; color: var(--paint); text-decoration: none; border-bottom: 2px solid rgba(255,246,251,.5); text-shadow: 0 2px 10px rgba(10,0,14,.9); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -547,7 +554,8 @@
         <p>If you know someone who works at a glitter factory, buy them a drink. That’s how the real investigative reporters do it.</p>
         <p>Prefer a green screen? <a href="terminal.html">Open the terminal edition</a>.</p>
 
-        <h3>Sources</h3>
+        <details>
+        <summary><h3>Sources</h3></summary>
         <ol>
           <li>Caity Weaver, “What Is Glitter?”, The New York Times, 21 Dec 2018. Details as reported by <a href="https://www.deseret.com/2022/10/20/23414804/glitter-shortage-true-false">Deseret News</a>, <a href="https://www.distractify.com/p/glitter-shortage-conspiracy-tiktok">Distractify</a> and <a href="https://attackofthefanboy.com/news/a-glitter-company-exec-once-refused-to-name-her-biggest-buyer-so-a-tiktoker-is-now-demanding-answers-are-we-eating-glitter/">Attack of the Fanboy</a></li>
           <li><a href="https://www.wbur.org/endlessthread/2019/11/08/the-great-glitter-mystery">Endless Thread: The Great Glitter Mystery</a>, WBUR, 8 Nov 2019</li>
@@ -569,6 +577,7 @@
           <li><a href="https://open.spotify.com/episode/7IxpdEncIsMRGODhraKN5Z">JTG Mini: The Glitter Conspiracy</a>, Just The Gist, June 2026. The podcast that started this.</li>
           <li>Extra research leads from Gemini Deep Research, checked against the sources above before use.</li>
         </ol>
+        </details>
       </div>
       <a class="back" href="https://wolfharrold.com/">Back to wolfharrold.com</a>
     </footer>
